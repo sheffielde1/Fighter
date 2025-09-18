@@ -6,14 +6,16 @@
  * @version (a version number or a date)
  */
 public class Battle {
-    // Private instance variables
+    // Instance variables
     private Fighter attacker;
     private Fighter defender;
+    private int numRounds;
 
-    // Parameterized constructor
+    // Constructor
     public Battle(Fighter attackingFighter, Fighter defendingFighter) {
         attacker = attackingFighter;
         defender = defendingFighter;
+        numRounds = 0;
     }
 
     // Accessors
@@ -25,9 +27,27 @@ public class Battle {
         return defender;
     }
 
-    // takeTurn method
+    public int getNumRounds() {
+        return numRounds;
+    }
+
+    // Take one turn of the battle
     public void takeTurn() {
-        int amount = attacker.dealDamage();
-        defender.takeDamage(amount);
+        attacker.dealDamage(defender);
+        numRounds++;
+    }
+
+    // Swap attacker and defender
+    public void swapFighters() {
+        Fighter temp = attacker;
+        attacker = defender;
+        defender = temp;
+    }
+
+    // Print round update
+    public void printRoundUpdate() {
+        System.out.println("Round " + (numRounds + 1));
+        System.out.println(attacker.getName() + ": " + attacker.getHealthPoints()
+                         + "     " + defender.getName() + ": " + defender.getHealthPoints());
     }
 }

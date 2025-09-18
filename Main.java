@@ -14,7 +14,29 @@ public class Main
         // Create Battle object using the two fighters
         Battle battle = new Battle(fighter1, fighter2);
 
-        // Simulate one turn
-        battle.takeTurn();
+        // Simulate a full battle: both fighters take turns until one is defeated
+        while (fighter1.getHealthPoints() > 0 && fighter2.getHealthPoints() > 0) {
+            battle.printRoundUpdate(); // Show current round + HP info
+            battle.takeTurn();         // Attacker deals random damage
+
+            // Stop if someone is knocked out
+            if (fighter1.getHealthPoints() <= 0 || fighter2.getHealthPoints() <= 0) {
+                break;
+            }
+
+            battle.swapFighters();     // Switch attacker and defender
+        }
+
+        // Print the final result
+        System.out.println("Battle Over!");
+        if (fighter1.getHealthPoints() <= 0 && fighter2.getHealthPoints() <= 0) {
+            System.out.println("It's a draw!");
+        } else if (fighter1.getHealthPoints() <= 0) {
+            System.out.println(fighter2.getName() + " wins!");
+        } else {
+            System.out.println(fighter1.getName() + " wins!");
+        }
     }
 }
+
+

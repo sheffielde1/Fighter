@@ -1,4 +1,4 @@
-
+import java.util.Random;
 /**
  * Write a description of class Fighter here.
  *
@@ -10,22 +10,22 @@ public class Fighter {
     private String name;
     private int healthPoints;
     private int attackDamage;
-
+    private Random rng;
     // Default constructor
     public Fighter() {
         name = "Sheffy";
         healthPoints = 100;
         attackDamage = 30;
+        rng = new Random();
     }
-
     // Parameterized constructor
-    public Fighter(String fighterName, int hp, int damage) {
+    public Fighter(String fighterName, int hp, int dmg) {
         name = fighterName;
         healthPoints = hp;
-        attackDamage = damage;
+        attackDamage = dmg;
+        rng = new Random();
     }
-
-    // Getters
+    // Getter methods
     public String getName() {
         return name;
     }
@@ -37,14 +37,14 @@ public class Fighter {
     public int getAttackDamage() {
         return attackDamage;
     }
-
-    // dealDamage method
-    public int dealDamage() {
-        System.out.println(name + " deals " + attackDamage + " damage.");
-        return attackDamage;
+    // Deal random damage to opponent
+    public int dealDamage(Fighter opponent) {
+        int damage = rng.nextInt(attackDamage) + 1; // Random 1 to attackDamage
+        opponent.takeDamage(damage);
+        System.out.println(name + " attacks " + opponent.getName() + " for " + damage + " damage.");
+        return damage;
     }
-
-    // takeDamage method
+    // Take damage
     public void takeDamage(int amount) {
         healthPoints -= amount;
         System.out.println(name + " was attacked. Now has " + healthPoints + " health.");
