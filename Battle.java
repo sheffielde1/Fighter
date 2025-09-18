@@ -10,7 +10,6 @@ public class Battle {
     private Fighter attacker;
     private Fighter defender;
     private int numRounds;
-
     // Constructor
     public Battle(Fighter attackingFighter, Fighter defendingFighter) {
         attacker = attackingFighter;
@@ -18,7 +17,6 @@ public class Battle {
         numRounds = 0;
     }
 
-    // Accessors
     public Fighter getAttacker() {
         return attacker;
     }
@@ -30,23 +28,21 @@ public class Battle {
     public int getNumRounds() {
         return numRounds;
     }
-
-    // Take one turn of the battle
+    // Each takeTurn increases numRounds by 1 after defender takes damage
     public void takeTurn() {
-        attacker.dealDamage(defender);
+        int damage = attacker.dealDamage();
+        defender.takeDamage(damage);
         numRounds++;
     }
-
     // Swap attacker and defender
     public void swapFighters() {
         Fighter temp = attacker;
         attacker = defender;
         defender = temp;
     }
-
-    // Print round update
+    // Print round number and health points of attacker and defender
     public void printRoundUpdate() {
-        System.out.println("Round " + (numRounds + 1));
+        System.out.println("Round " + numRounds);
         System.out.println(attacker.getName() + ": " + attacker.getHealthPoints()
                          + "     " + defender.getName() + ": " + defender.getHealthPoints());
     }

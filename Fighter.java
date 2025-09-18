@@ -11,6 +11,7 @@ public class Fighter {
     private int attackDamage;
     private Random rng;
 
+    // Default constructor
     public Fighter() {
         name = "Sheffy";
         healthPoints = 100;
@@ -18,10 +19,11 @@ public class Fighter {
         rng = new Random();
     }
 
-    public Fighter(String fighterName, int hp, int dmg) {
+    // Parameterized constructor
+    public Fighter(String fighterName, int hp, int damage) {
         name = fighterName;
         healthPoints = hp;
-        attackDamage = dmg;
+        attackDamage = damage;
         rng = new Random();
     }
 
@@ -37,18 +39,10 @@ public class Fighter {
         return attackDamage;
     }
 
-    // The no-argument method called by tests
+    // Modified dealDamage method to generate random damage 1 to attackDamage inclusive
     public int dealDamage() {
         int damage = rng.nextInt(attackDamage) + 1;
         System.out.println(name + " deals " + damage + " damage.");
-        return damage;
-    }
-
-    // The C-level method used in Battle to apply damage directly
-    public int dealDamage(Fighter opponent) {
-        int damage = dealDamage();  // calls the no-arg method above
-        opponent.takeDamage(damage);
-        System.out.println(name + " attacks " + opponent.getName() + " for " + damage + " damage.");
         return damage;
     }
 
