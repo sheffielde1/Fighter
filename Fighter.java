@@ -6,26 +6,25 @@ import java.util.Random;
  * @version (a version number or a date)
  */
 public class Fighter {
-    // Instance variables
     private String name;
     private int healthPoints;
     private int attackDamage;
     private Random rng;
-    // Default constructor
+
     public Fighter() {
         name = "Sheffy";
         healthPoints = 100;
         attackDamage = 30;
         rng = new Random();
     }
-    // Parameterized constructor
+
     public Fighter(String fighterName, int hp, int dmg) {
         name = fighterName;
         healthPoints = hp;
         attackDamage = dmg;
         rng = new Random();
     }
-    // Getter methods
+
     public String getName() {
         return name;
     }
@@ -37,14 +36,22 @@ public class Fighter {
     public int getAttackDamage() {
         return attackDamage;
     }
-    // Deal random damage to opponent
+
+    // The no-argument method called by tests
+    public int dealDamage() {
+        int damage = rng.nextInt(attackDamage) + 1;
+        System.out.println(name + " deals " + damage + " damage.");
+        return damage;
+    }
+
+    // The C-level method used in Battle to apply damage directly
     public int dealDamage(Fighter opponent) {
-        int damage = rng.nextInt(attackDamage) + 1; // Random 1 to attackDamage
+        int damage = dealDamage();  // calls the no-arg method above
         opponent.takeDamage(damage);
         System.out.println(name + " attacks " + opponent.getName() + " for " + damage + " damage.");
         return damage;
     }
-    // Take damage
+
     public void takeDamage(int amount) {
         healthPoints -= amount;
         System.out.println(name + " was attacked. Now has " + healthPoints + " health.");
